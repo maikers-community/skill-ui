@@ -19,8 +19,7 @@ references/
   overrides.css               four rules production does not have yet — ours
   typography.md               Outfit and Inter, the scale, the hero pattern
   components.md               markup for every component
-  logo-imagery.md             logo versions, clear space, photography rules
-  content.md                  tone of voice, bilingual rules, approved figures
+  logo-imagery.md             logo versions, clear space, minimum sizes, partner marks
   lang.js                     the DE/EN swap for a static page
 assets/
   logo-hell.png               primary logo, light backgrounds
@@ -101,7 +100,7 @@ This folder's own `AGENTS.md` does the same if you vendor it as a submodule.
 9. Every user-facing string exists in German and English
 10. Inline SVGs carry `width` and `height` — the CSS does not size icons
 11. Never remove a focus ring
-12. Only the approved community figures, never an invented one
+12. Never invent a figure, price or date — those come from your content source
 
 ## For whoever maintains this skill
 

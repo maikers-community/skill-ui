@@ -11,8 +11,7 @@ Read [`SKILL.md`](SKILL.md) before writing or changing any page, component, styl
 | [`references/overrides.css`](references/overrides.css) | Four rules production lacks — load after `starter.css` |
 | [`references/typography.md`](references/typography.md) | Outfit and Inter, the type scale, the hero pattern |
 | [`references/components.md`](references/components.md) | Markup for every component, and when to use which |
-| [`references/logo-imagery.md`](references/logo-imagery.md) | Logo versions, clear space, minimum sizes, photography |
-| [`references/content.md`](references/content.md) | Tone of voice, bilingual rules, approved figures |
+| [`references/logo-imagery.md`](references/logo-imagery.md) | Logo versions, clear space, minimum sizes, partner marks |
 | [`references/lang.js`](references/lang.js) | The DE/EN swap for a static page — copy it, do not retype it |
 
 The mistakes that matter most:

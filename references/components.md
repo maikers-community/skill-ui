@@ -418,6 +418,15 @@ An empty state is never just "No results". Say what is missing and offer the act
 
 ---
 
+## Images
+
+Two rules, wherever an image appears:
+
+- **Write a real `alt`.** If the image carries meaning, describe it; if it is decoration, it belongs in CSS as a `background-image`, not in an `<img>`.
+- **`.gallery` figures get a navy-to-transparent scrim** behind the caption, so white text stays readable over any photo. That is in the stylesheet — do not add your own.
+
+The skill ships no images except the four brand files in `assets/`. Where a component has an image slot and you have no image, see `.hero.solo` for the hero and the `.offer .th` note below for rows.
+
 ## Gallery and prose
 
 `.gallery` is a mixed-size photo grid; the first figure spans two rows. Captions sit on a navy-to-transparent scrim so white text stays readable.

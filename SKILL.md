@@ -1,6 +1,6 @@
 ---
 name: skill-ui
-description: Build user interface in the mAIkers community design system — the shared look across AI Impact Network and every site alongside it. Use when writing or changing any page, component, stylesheet or interface copy that has to match the others: colours, typography, buttons, cards, pills, forms, tables, layout, logo usage, photography or UI wording. Ships the real tokens and component CSS, and rejects Tailwind, utility classes and ad-hoc styling.
+description: Build user interface in the mAIkers community design system — the shared look across AI Impact Network and every site alongside it. Use when writing or changing any page, component, stylesheet or interface copy that has to match the others: colours, typography, buttons, cards, pills, forms, tables, layout or logo usage. Ships the real tokens and component CSS, and rejects Tailwind, utility classes and ad-hoc styling.
 ---
 
 # UI for the mAIkers community
@@ -9,9 +9,9 @@ One set of colours, type, components and wording for everything mAIkers Munich b
 
 ## Scope
 
-**In scope:** layout, colour, typography, components, logo placement, imagery, and the wording shown in the interface.
+**In scope:** layout, colour, typography, components, logo usage, and the structural side of interface text — that every label exists in German and English, and that it sits in markup the language switch will not destroy.
 
-**Out of scope:** data access, authentication, payments, mail, business logic. This skill says nothing about them.
+**Out of scope:** data access, authentication, payments, mail, business logic. Also out of scope, deliberately: tone of voice, marketing copy, photography art direction and the community's own figures. Those are brand decisions that live with the content, not with the design system — this skill says how a `.kpi` looks, never what number belongs in it.
 
 ## Getting started
 
@@ -39,13 +39,13 @@ If the project you are in already loads these tokens and classes from its own st
 
 8. **The name is always "AI Impact Network", written out in full** — in German text too. "AIN" is an internal abbreviation and never appears in the interface. Never "AI-Impact-Network", "Ai Impact Network" or "KI Impact Network". This is the organisation behind the sites; an individual site may carry its own name as well, but the logo and this spelling do not change.
 
-9. **Every user-facing string exists in German and English.** The mechanism is your project's choice; a single-language label is not. The English is written in its own right, not translated word for word.
+9. **Every user-facing string exists in German and English.** The mechanism is your project's choice; a single-language label is not. German is the default — English is reached through the `.lang` switch, never the other way round, and `<html lang>` follows. For a static page use `references/lang.js`, and mind the trap it documents: the pair goes on an element with **no element children**, or the swap wipes what is inside, the hero's `<em class="grad">` included.
 
 10. **Icons carry `width` and `height` attributes.** Apart from `.feat .ic svg`, the stylesheet does not size them — `viewBox` alone makes an icon expand to fill its container. 16×16 inline, 14×14 for arrows, 18×18 in a notice, 22×22 in an offer-row tile, 26×26 in a card tile. `references/components.md` has the table.
 
 11. **Never remove a focus ring.** `:focus-visible` is styled globally with `--cyan`. Keyboard users check in at events on a phone.
 
-12. **Only use the approved community figures:** 5,500+ Members, 40+ Contributing Companies, 70+ Events, 100+ Expert talks. These were accurate on 19 Oct 2026 — if a number matters to the page, confirm it is still current rather than inventing one.
+12. **Never invent a number.** This skill says how a `.kpi` looks, not what goes in it. Community figures, prices and dates come from your content source — if you do not have one, leave the slot out rather than filling it with something plausible.
 
 ## Before you write a component
 
@@ -67,8 +67,7 @@ If the project you are in already loads these tokens and classes from its own st
 | `references/overrides.css` | Four rules the system needs that production lacks. Load after `starter.css` |
 | `references/typography.md` | Outfit and Inter, the type scale, the hero pattern |
 | `references/components.md` | Markup for every component, and when to use which |
-| `references/logo-imagery.md` | Logo versions, clear space, minimum sizes, photography |
-| `references/content.md` | Tone of voice, bilingual rules, approved figures |
+| `references/logo-imagery.md` | Logo versions, clear space, minimum sizes, partner marks |
 | `references/lang.js` | The DE/EN swap for a static page — copy it, do not retype it |
 
 Read the one you need; they are not meant to be loaded all at once.
