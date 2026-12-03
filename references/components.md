@@ -97,7 +97,7 @@ A card carries one idea. If you need a second heading inside one, it probably wa
 
 ```html
 <article class="feat">
-  <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">…</svg></div>
   <h3>Find talent &amp; experts</h3>
   <p>Meet AI developers and data scientists at our meetups.</p>
@@ -136,7 +136,7 @@ A card carries one idea. If you need a second heading inside one, it probably wa
 | Class | Does |
 |---|---|
 | `.wrap` | Centres content at max 1180px and adds the safe-area gutters |
-| `.narrow` | Caps the measure at 760px — use for prose |
+| `.narrow` | Caps the column at 760px. Note `.prose` inside it caps itself tighter, at 68ch |
 | `section.band` | A page section: 88px vertical padding, 64px below 640px, bottom hairline |
 | `section.band.soft` | The same on ice blue |
 | `.sec-h` | Section header row — eyebrow, headline, optional action on the right |
@@ -147,6 +147,8 @@ A card carries one idea. If you need a second heading inside one, it probably wa
 | `.between` | Adds `justify-content: space-between` |
 
 **Alternate `band` and `band.soft` down the page.** Two white sections in a row make the page feel flat; two ice-blue ones in a row make it feel grey.
+
+**The footer is a `band.soft`**, so the last content section above it has to be white. Lay the page out counting back from the footer, not forward from the hero.
 
 ```html
 <section class="band soft">
@@ -174,9 +176,7 @@ A card carries one idea. If you need a second heading inside one, it probably wa
     <nav class="nav">
       <a class="nl on" href="/events">Events</a>
       <a class="nl" href="/community">Community</a>
-      <span class="lang"><a class="on" href="?lang=de">DE</a><a href="?lang=en">EN</a></span>
-      <!-- server-rendered. For a static page use data-lang + references/lang.js,
-           see content.md -->
+      <span class="lang"><a class="on" href="#" data-lang="de">DE</a><a href="#" data-lang="en">EN</a></span>
       <a class="btn sm ghost" href="/login">Log in</a>
       <a class="btn sm pri join" href="/events">Join Now</a>
     </nav>
@@ -192,13 +192,17 @@ A card carries one idea. If you need a second heading inside one, it probably wa
 
 **Because `.join` hides itself, repeat that link inside `details.mnav`.** Otherwise your only conversion button disappears on a phone.
 
+**Do not wrap a header button's label in a `<span>`.** Below 900px `starter.css` hides them — `.nav .btn.sm > span:not(.av) { display: none }`, which is there so an avatar button collapses to just the avatar. A bilingual label therefore goes directly on the `<a>` (`<a class="btn sm pri join" data-de="…" data-en="…">`), never in a child span. Wrap it and the button goes blank on every phone, silently.
+
+**`details.mnav` has no JavaScript, so it does not close** on an outside click or on Escape. That is the trade for zero script; if it matters on your page, add the handler yourself.
+
 **Below 900px the `.nl` links are hidden**, so the header needs `details.mnav` — a burger that opens the same links in a drop panel. It is CSS and `<details>`, no JavaScript. Without it your navigation simply disappears on a phone.
 
 ```html
 <nav class="nav">
   <a class="nl on" href="/events">Events</a>
   <a class="nl" href="/community">Community</a>
-  <span class="lang"><a class="on" href="?lang=de">DE</a><a href="?lang=en">EN</a></span>
+  <span class="lang"><a class="on" href="#" data-lang="de">DE</a><a href="#" data-lang="en">EN</a></span>
   <a class="btn navy" href="/contact">Book a call</a>
 
   <details class="mnav">
@@ -427,6 +431,19 @@ An empty state is never just "No results". Say what is missing and offer the act
 
 Long-form text goes in `.prose` inside `.narrow`.
 
+**`.prose` is `white-space: pre-line`, and that will bite you.** In the live app the text comes out of a database field, where the author's own line breaks have to survive — so the stylesheet preserves them. In hand-written HTML it means every source newline *and every indent* renders as a visible break: format your paragraphs normally and the page comes out ragged.
+
+Two ways out, and the first is better:
+
+```html
+<!-- prose that is markup, not a text field -->
+<div class="narrow prose html"> … </div>
+```
+
+`.prose.html` is in `references/overrides.css` and simply restores `white-space: normal`. The alternative — keeping each paragraph on one unbroken source line — works, but it makes the file unreadable and every later edit produces a useless diff.
+
+Leave `.prose` alone, without `.html`, when the text really does come from a textarea.
+
 ---
 
 ## Measurements
@@ -435,7 +452,7 @@ The classes already implement these. They are here so you can tell whether somet
 
 | | |
 |---|---|
-| Content width | 1180px (`.wrap`), 760px for prose (`.narrow`) |
+| Content width | 1180px (`.wrap`), 760px (`.narrow`), 68ch = 644px (`.prose`) |
 | Section spacing | 88px, 64px below 640px |
 | Card radius | 12–14px |
 | Large panel radius | 24px |

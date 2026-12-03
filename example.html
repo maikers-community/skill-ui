@@ -8,20 +8,11 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="references/tokens.css">
 <link rel="stylesheet" href="references/starter.css">
+<link rel="stylesheet" href="references/overrides.css">
 <style>
   /* Page-local only: the strip at the top and the swatches below.
      Nothing here is part of the design system. */
 
-  /* A hero with no .photo. The stylesheet's hero is a two-column grid
-     sized for a photo, so without one it leaves an empty column and a
-     forced 560px height. Collapse it to one column. Copy this rule into
-     your own stylesheet whenever your hero has no photo — see
-     references/components.md. */
-  .hero.solo .wrap { grid-template-columns: minmax(0, 760px); min-height: 0; }
-
-  /* Sticky 72px header: without this, an in-page link lands with the
-     heading hidden underneath it. */
-  :target, [id] { scroll-margin-top: 88px; }
   .demo-note { background: var(--soft); border-bottom: 1px solid var(--line); padding: 12px 0; }
   .demo-note p { color: var(--fg2); font-size: 13px; }
   .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
@@ -411,7 +402,7 @@
       <figure style="background:linear-gradient(160deg,var(--navy),var(--fg2))"><figcaption>Munich</figcaption></figure>
     </div>
 
-    <div class="narrow prose" style="margin-top:40px">
+    <div class="narrow prose html" style="margin-top:40px">
       <h3>Prose</h3>
       <p>Long-form text goes inside <code>.prose</code> within <code>.narrow</code>, which caps the measure at 760px so lines stay readable.</p>
       <p>Links look <a href="#">like this</a>. Lists, quotes and headings inside prose pick up the same type scale as the rest of the page.</p>

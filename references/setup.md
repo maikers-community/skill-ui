@@ -12,12 +12,13 @@ Copy this skill's folder into your project and keep its shape; these paths assum
 <link rel="stylesheet" href="skill-ui/assets/fonts/fonts.css">
 <link rel="stylesheet" href="skill-ui/references/tokens.css">
 <link rel="stylesheet" href="skill-ui/references/starter.css">
+<link rel="stylesheet" href="skill-ui/references/overrides.css">
 <link rel="stylesheet" href="your-own.css">
 ```
 
 If you flatten them somewhere else, fine — just flatten all three together, and remember `fonts.css` finds the `.woff2` files relative to itself, so it has to keep its own folder.
 
-Order matters: `starter.css` is written entirely in `var(--token)`, so it needs `tokens.css` first. Your own stylesheet comes last and should be small — if it is growing, you are probably rebuilding something `starter.css` already has.
+Order matters: `starter.css` is written entirely in `var(--token)`, so it needs `tokens.css` first, and `overrides.css` has to come after it to win. `overrides.css` is four rules the system needs that production's stylesheet does not have yet — read its header before you skip it. Your own stylesheet comes last and should be small — if it is growing, you are probably rebuilding something `starter.css` already has.
 
 In a bundler, the same thing as imports:
 
@@ -25,6 +26,7 @@ In a bundler, the same thing as imports:
 import "./skill-ui/assets/fonts/fonts.css";
 import "./skill-ui/references/tokens.css";
 import "./skill-ui/references/starter.css";
+import "./skill-ui/references/overrides.css";
 import "./your-own.css";
 ```
 
@@ -105,16 +107,10 @@ Outfit has no italic cut. The one italic in the system, `.hero h1 em`, is synthe
 </body>
 ```
 
-One line you will want on any page with in-page links. `header.top` is sticky and 72px tall, and `starter.css` sets no `scroll-margin`, so a jump link lands with its heading hidden underneath the header:
-
-```css
-[id] { scroll-margin-top: 88px; }
-```
-
 Three habits carry most of the look:
 
 - **Everything lives inside `.wrap`.** It centres at 1180px and handles the phone gutters.
-- **Sections are `section.band`,** and they alternate with `section.band.soft`. Two of the same in a row read wrong.
+- **Sections are `section.band`,** and they alternate with `section.band.soft`. Two of the same in a row read wrong. The footer is `band.soft`, so the last content section has to be white — count back from the footer.
 - **`.sec-h` opens a section** — eyebrow, headline, optional action on the right.
 
 ## 4. Copy the brand assets

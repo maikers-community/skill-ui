@@ -86,8 +86,8 @@ These stay as they are in both languages:
 
 - AI Impact Network
 - Contributing Companies
-- Meetup
-- Speaker
+- Meetup — German plural *die Meetups*
+- Speaker — German keeps the loanword invariant in the plural: **die Speaker**, never *Speakers*. English pluralises normally.
 
 The claim is English in both languages: **Show up. Skill up. Scale up.**
 

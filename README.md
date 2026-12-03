@@ -16,6 +16,7 @@ references/
   setup.md                    starting a new project
   tokens.css                  every token, its value and its purpose
   starter.css                 the component CSS, verbatim from production
+  overrides.css               four rules production does not have yet — ours
   typography.md               Outfit and Inter, the scale, the hero pattern
   components.md               markup for every component
   logo-imagery.md             logo versions, clear space, photography rules
@@ -43,6 +44,7 @@ Copy this folder into the repository you are working in — keep its shape, the 
 <link rel="stylesheet" href="skill-ui/assets/fonts/fonts.css">
 <link rel="stylesheet" href="skill-ui/references/tokens.css">
 <link rel="stylesheet" href="skill-ui/references/starter.css">
+<link rel="stylesheet" href="skill-ui/references/overrides.css">
 <link rel="stylesheet" href="your-own.css">
 ```
 

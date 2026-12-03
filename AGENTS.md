@@ -8,6 +8,7 @@ Read [`SKILL.md`](SKILL.md) before writing or changing any page, component, styl
 | [`references/setup.md`](references/setup.md) | Starting a new project: stylesheets, fonts, page skeleton |
 | [`references/tokens.css`](references/tokens.css) | Every token, its value and what it is for |
 | [`references/starter.css`](references/starter.css) | The component CSS — layout, buttons, cards, forms, tables |
+| [`references/overrides.css`](references/overrides.css) | Four rules production lacks — load after `starter.css` |
 | [`references/typography.md`](references/typography.md) | Outfit and Inter, the type scale, the hero pattern |
 | [`references/components.md`](references/components.md) | Markup for every component, and when to use which |
 | [`references/logo-imagery.md`](references/logo-imagery.md) | Logo versions, clear space, minimum sizes, photography |

@@ -31,7 +31,7 @@ If the project you are in already loads these tokens and classes from its own st
 
 4. **Keep the 70 / 20 / 10 balance.** Roughly 70% white and ice blue, 20% navy and ink, at most 10% accent. The page should read calm and bright.
 
-5. **At most one headline per view carries a gradient word**, and **at most one navy or gradient button per section** — everything else is ghost. Key figures (`.kpi b`) and the primary button (`.btn.pri`) are the gradient's other two sanctioned uses and do not count against the headline budget. Outside those three places the gradient is not a surface treatment.
+5. **At most one headline per view carries a gradient word**, and **at most one navy or gradient button per `section.band`** — everything else is ghost. The header sits outside that budget (its CTA is always `.btn.sm.pri.join`); a form's submit button inside a section spends that section's one. Key figures (`.kpi b`) and the primary button (`.btn.pri`) are the gradient's other two sanctioned uses and do not count against the headline budget. Outside those three places the gradient is not a surface treatment.
 
 6. **No pure black (`#000`), no neon, no dark page background.** The dark look was retired on 19 Oct 2026. `color-scheme` is `light` and stays that way.
 
@@ -64,6 +64,7 @@ If the project you are in already loads these tokens and classes from its own st
 | `references/setup.md` | Starting a new project: stylesheets, fonts, page skeleton |
 | `references/tokens.css` | Every token, its value and what it is for |
 | `references/starter.css` | The component CSS — layout, buttons, pills, cards, forms, tables |
+| `references/overrides.css` | Four rules the system needs that production lacks. Load after `starter.css` |
 | `references/typography.md` | Outfit and Inter, the type scale, the hero pattern |
 | `references/components.md` | Markup for every component, and when to use which |
 | `references/logo-imagery.md` | Logo versions, clear space, minimum sizes, photography |
