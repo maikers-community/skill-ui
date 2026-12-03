@@ -79,7 +79,7 @@ Photos are the strongest proof that the community is real.
 - Daylight or warm evening light
 - Faces and conversations — people talking, not posing
 - Munich wherever possible
-- No photo available? Use the invitation artwork, or drop the photo and let the hero run as a single column — never a stock substitute
+- No photo available? Use the invitation artwork, or drop `.photo` and add the `.hero.solo` override from `components.md` — never a stock substitute
 
 **Don't**
 - Robots, glowing brains, circuit-board flourishes

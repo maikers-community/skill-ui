@@ -41,7 +41,7 @@ If the project you are in already loads these tokens and classes from its own st
 
 9. **Every user-facing string exists in German and English.** The mechanism is your project's choice; a single-language label is not. The English is written in its own right, not translated word for word.
 
-10. **Icons carry `width` and `height` attributes.** Apart from `.feat .ic svg`, the stylesheet does not size them — `viewBox` alone makes an icon expand to fill its container. 16×16 inline, 18×18 in a notice, 26×26 in a card tile.
+10. **Icons carry `width` and `height` attributes.** Apart from `.feat .ic svg`, the stylesheet does not size them — `viewBox` alone makes an icon expand to fill its container. 16×16 inline, 14×14 for arrows, 18×18 in a notice, 22×22 in an offer-row tile, 26×26 in a card tile. `references/components.md` has the table.
 
 11. **Never remove a focus ring.** `:focus-visible` is styled globally with `--cyan`. Keyboard users check in at events on a phone.
 
@@ -68,6 +68,7 @@ If the project you are in already loads these tokens and classes from its own st
 | `references/components.md` | Markup for every component, and when to use which |
 | `references/logo-imagery.md` | Logo versions, clear space, minimum sizes, photography |
 | `references/content.md` | Tone of voice, bilingual rules, approved figures |
+| `references/lang.js` | The DE/EN swap for a static page — copy it, do not retype it |
 
 Read the one you need; they are not meant to be loaded all at once.
 

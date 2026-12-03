@@ -14,7 +14,7 @@ Pill shape, 10×18px padding, 14px, weight 600. Four kinds, and the choice is ab
 
 | Class | Looks like | Use for |
 |---|---|---|
-| `.btn.navy` | Solid navy | The main action aimed at **companies** — "Book a call" |
+| `.btn.navy` | Solid navy | The main action aimed at **companies** — "Book a call". Everywhere except the header |
 | `.btn.pri` | Gradient | The main action aimed at the **community** — "Join the Community", ticket booking |
 | `.btn.ghost` | White, grey border | The secondary action standing next to one of the above |
 | `.btn` | White, grey border | Plain button; same as ghost |
@@ -76,6 +76,7 @@ Line icons on a 24px grid, 2px stroke, round caps, `currentColor`, `fill="none"`
 | Inside a notice | 18×18 |
 | Arrows in buttons and links | 14×14, stroke 2.5 |
 | Inside a `.feat` icon tile | 26×26 |
+| Inside an `.offer .row` icon tile | 22×22 (the tile itself is 44×44) |
 
 Icons sit on an ice-blue tile with a 10px radius (`.feat .ic`, `.offer .row > .ic`).
 
@@ -174,6 +175,8 @@ A card carries one idea. If you need a second heading inside one, it probably wa
       <a class="nl on" href="/events">Events</a>
       <a class="nl" href="/community">Community</a>
       <span class="lang"><a class="on" href="?lang=de">DE</a><a href="?lang=en">EN</a></span>
+      <!-- server-rendered. For a static page use data-lang + references/lang.js,
+           see content.md -->
       <a class="btn sm ghost" href="/login">Log in</a>
       <a class="btn sm pri join" href="/events">Join Now</a>
     </nav>
@@ -183,7 +186,11 @@ A card carries one idea. If you need a second heading inside one, it probably wa
 
 `header.top` is sticky with a blurred white background. The logo height is fixed at 42px and steps down to 36px and 30px on smaller screens — do not override it, and do not use `height: 100%` (Safari squashes the logo in the flex row).
 
-**The header CTA is `.btn.sm.pri.join`, not `.btn.navy`.** `.sm` keeps it short and `.join` hides it below 900px, where the burger takes over. A full-size button here overflows a 375px screen sideways — the header is the one place the button rules bend.
+**The header CTA is always `.btn.sm.pri.join`, whoever the page is for.** The navy-for-companies / gradient-for-community split above governs the page body; in the header the constraint is space, and it wins. So a page aimed at companies has a gradient button in the header and a navy one in the hero, for the same action. That is correct, not a slip.
+
+`.sm` keeps it short and `.join` hides it below 900px, where the burger takes over — a full-size button here overflows a 375px screen sideways.
+
+**Because `.join` hides itself, repeat that link inside `details.mnav`.** Otherwise your only conversion button disappears on a phone.
 
 **Below 900px the `.nl` links are hidden**, so the header needs `details.mnav` — a burger that opens the same links in a drop panel. It is CSS and `<details>`, no JavaScript. Without it your navigation simply disappears on a phone.
 
@@ -255,6 +262,21 @@ Use the light logo — the footer is ice blue, not navy. Set `border-bottom: 0` 
 ```
 
 Text on white at the left, photo bleeding off the right edge behind a white-to-transparent scrim. Below 900px the photo moves above the text and becomes a 300px band.
+
+**A hero without a photo needs one line of your own CSS.** `.hero .wrap` is a two-column grid sized for a photo (`minmax(0, 560px) 1fr`, `min-height: 560px`). Drop `.photo` and the second column stays — 620px of nothing at 1280px, under a forced 560px of height. Collapse it:
+
+```css
+/* in your stylesheet, not in starter.css */
+.hero.solo .wrap { grid-template-columns: minmax(0, 760px); min-height: 0; }
+```
+
+```html
+<section class="hero solo"> … </section>
+```
+
+`example.html` uses exactly this. It is an override rather than a class in `starter.css` because the stylesheet is a verbatim copy of production, and production has no photo-less hero yet.
+
+**`.offer .th` is a photo slot.** It is a 220px column holding `background-image`. With no photo it collapses to an empty column, so either give it one, or fill it with a two-token gradient as `example.html` does — that is a placeholder standing in for an image, not the brand gradient, so rule 5 does not apply to it. Never put `var(--grad)` there.
 
 **`.hero .photo` ships pointing at a photo that will not exist in your project.** Override that one `background-image` with your own, and read `logo-imagery.md` first — real event photos, no stock, nothing AI-generated posing as an event.
 

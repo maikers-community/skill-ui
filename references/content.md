@@ -63,29 +63,13 @@ For a static page, carry both strings on the element and swap them.
 </span>
 ```
 
-```js
-// data-de-ph / data-en-ph -> placeholder, -al -> aria-label, -at -> alt,
-// -ti -> title, -ct -> content (meta). Add your own the same way.
-const ATTRS = { ph: "placeholder", al: "aria-label", at: "alt", ti: "title", ct: "content" };
+`references/lang.js` does the swapping. Copy it next to your page and load it:
 
-function setLang(l) {
-  document.documentElement.lang = l;
-
-  document.querySelectorAll("[data-de]").forEach(el => {
-    el.textContent = el.dataset[l];
-  });
-
-  for (const [k, attr] of Object.entries(ATTRS)) {
-    const key = l + k[0].toUpperCase() + k.slice(1);   // "de" + "Ph"
-    document.querySelectorAll(`[data-de-${k}]`).forEach(el => {
-      el.setAttribute(attr, el.dataset[key]);
-    });
-  }
-
-  document.querySelectorAll(".lang [data-lang]").forEach(a =>
-    a.classList.toggle("on", a.dataset.lang === l));
-}
+```html
+<script src="lang.js" defer></script>
 ```
+
+It handles the `textContent` trap above, the five attribute suffixes, the `.on` state on the switch, and stopping the `href="#"` click from jumping the page to the top. Do not retype it — a second copy is a second behaviour.
 
 Write the German into the element as well as into `data-de`, so the page is correct before the script runs and for anyone with JavaScript off. Do not forget `<meta name="description">` and `<title>` — they need the same treatment, through `data-de-ct` on the meta tag or a server render.
 

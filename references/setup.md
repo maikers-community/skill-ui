@@ -6,19 +6,25 @@ Nothing here is tied to a framework. The design system is two stylesheets and tw
 
 ## 1. Load the two stylesheets, in this order
 
+Copy this skill's folder into your project and keep its shape; these paths assume it sits at `skill-ui/`.
+
 ```html
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="starter.css">
+<link rel="stylesheet" href="skill-ui/assets/fonts/fonts.css">
+<link rel="stylesheet" href="skill-ui/references/tokens.css">
+<link rel="stylesheet" href="skill-ui/references/starter.css">
 <link rel="stylesheet" href="your-own.css">
 ```
+
+If you flatten them somewhere else, fine — just flatten all three together, and remember `fonts.css` finds the `.woff2` files relative to itself, so it has to keep its own folder.
 
 Order matters: `starter.css` is written entirely in `var(--token)`, so it needs `tokens.css` first. Your own stylesheet comes last and should be small — if it is growing, you are probably rebuilding something `starter.css` already has.
 
 In a bundler, the same thing as imports:
 
 ```js
-import "./tokens.css";
-import "./starter.css";
+import "./skill-ui/assets/fonts/fonts.css";
+import "./skill-ui/references/tokens.css";
+import "./skill-ui/references/starter.css";
 import "./your-own.css";
 ```
 
@@ -26,13 +32,7 @@ import "./your-own.css";
 
 Outfit for headings and key figures, Inter for everything else. Both variable, both SIL Open Font License 1.1, both in `assets/fonts/` — you do not have to fetch anything.
 
-Copy the folder into your project and load it **before** the other two stylesheets:
-
-```html
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="starter.css">
-```
+Load `fonts.css` **before** the other two stylesheets, as in step 1.
 
 `fonts.css` declares all four faces (Outfit and Inter, latin and latin-ext) with the right `unicode-range` and `font-display: swap`. The paths inside it are relative, so the folder works wherever you put it — including over `file://`, which is what makes a single-file mockup render in the real typefaces.
 
@@ -105,6 +105,12 @@ Outfit has no italic cut. The one italic in the system, `.hero h1 em`, is synthe
 </body>
 ```
 
+One line you will want on any page with in-page links. `header.top` is sticky and 72px tall, and `starter.css` sets no `scroll-margin`, so a jump link lands with its heading hidden underneath the header:
+
+```css
+[id] { scroll-margin-top: 88px; }
+```
+
 Three habits carry most of the look:
 
 - **Everything lives inside `.wrap`.** It centres at 1180px and handles the phone gutters.
@@ -114,6 +120,8 @@ Three habits carry most of the look:
 ## 4. Copy the brand assets
 
 Take the four files from this skill's `assets/` and serve them at `/brand/`:
+
+The markup in this skill writes `src="/brand/logo-hell.png"`, which needs a server root. A single-file mockup opened over `file://` has none — there, point at the files relatively (`src="assets/logo-hell.png"`, which is what `example.html` does) and switch to `/brand/` when the page gets a server.
 
 | | |
 |---|---|

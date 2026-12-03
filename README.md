@@ -20,6 +20,7 @@ references/
   components.md               markup for every component
   logo-imagery.md             logo versions, clear space, photography rules
   content.md                  tone of voice, bilingual rules, approved figures
+  lang.js                     the DE/EN swap for a static page
 assets/
   logo-hell.png               primary logo, light backgrounds
   logo.png                    reversed logo, navy only
@@ -36,16 +37,16 @@ No framework, no build step, no dependency, no network at runtime. Two styleshee
 
 ## Using it in a project
 
-Copy this folder into the repository you are working in, then:
+Copy this folder into the repository you are working in — keep its shape, the paths below assume it:
 
 ```html
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="starter.css">
+<link rel="stylesheet" href="skill-ui/assets/fonts/fonts.css">
+<link rel="stylesheet" href="skill-ui/references/tokens.css">
+<link rel="stylesheet" href="skill-ui/references/starter.css">
 <link rel="stylesheet" href="your-own.css">
 ```
 
-Serve the four logo files in `assets/` at `/brand/`. Full instructions, including fonts without a bundler and the page skeleton, are in [`references/setup.md`](references/setup.md).
+Serve the four logo files in `assets/` at `/brand/`, or point at them relatively if you have no server root. Full instructions, including fonts without a bundler and the page skeleton, are in [`references/setup.md`](references/setup.md).
 
 ## Wiring it to a coding agent
 
