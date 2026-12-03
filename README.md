@@ -101,17 +101,3 @@ This folder's own `AGENTS.md` does the same if you vendor it as a submodule.
 10. Inline SVGs carry `width` and `height` — the CSS does not size icons
 11. Never remove a focus ring
 12. Never invent a figure, price or date — those come from your content source
-
-## For whoever maintains this skill
-
-`tokens.css`, `starter.css` and the four assets are copies of what the production site ships. They have to be copies — a new project has no stylesheet of its own to point at. So the question is not whether they can drift, but whether drift gets noticed:
-
-```powershell
-python verify.py path\to\the-web-repo
-```
-
-It compares every token value, every CSS rule and every asset hash against the source repository, prints exactly what differs, and exits non-zero. Run it in CI on that repository and a change to the global stylesheet that leaves this skill behind fails the build, instead of quietly teaching the next person a colour that no longer exists.
-
-When it reports drift, decide which side is right: update the reference file from the source, or revert the change in the app if it was not intended.
-
-Consumers of the skill never need to run it.
