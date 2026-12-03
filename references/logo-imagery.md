@@ -70,31 +70,8 @@ The fixed height is deliberate. `height: 100%` makes Safari squash the logo insi
 - Add a shadow, outline or glow
 - Place it on a busy photo. If it must sit on an image, put it on a solid navy bar first.
 
-## Photography
-
-Photos are the strongest proof that the community is real.
-
-**Do**
-- Real photos from actual AI Impact Network events
-- Daylight or warm evening light
-- Faces and conversations — people talking, not posing
-- Munich wherever possible
-- No photo available? Use the invitation artwork, or drop the photo and let the hero run as a single column — never a stock substitute
-
-**Don't**
-- Robots, glowing brains, circuit-board flourishes
-- Code rain, binary digits, "AI" visual clichés
-- Someone else's stock photo presented as our event
-- AI-generated images posing as event photos
-
-That last one is not a style preference. The claim the brand makes is that these people met in a room in Munich — a generated photo makes the page a lie.
-
-### In code
-
-Event and gallery images are WebP, re-encoded through `sharp` with metadata stripped. Photos in `.gallery` get a navy-to-transparent scrim behind the caption so white text stays readable. Always write a real `alt`; decorative background images belong in CSS, not in an `<img>`.
-
 ## Partner and sponsor logos
 
 Partner logos appear in their **original or dark version**, at the same visual size, never tinted with the brand gradient and never placed on it. Label the block "Hosts & partners". The `.sponsors` / `.sp` classes handle the sizing.
 
-Third-party marks are not part of this skill's assets — take them from the partner or from `public/img/`.
+Third-party marks are not part of this skill's assets. Get them from the partner. With no logo to hand, a text wordmark inside `.sp` is the documented fallback — `example.html` shows it.

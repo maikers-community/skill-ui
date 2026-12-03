@@ -16,10 +16,11 @@ references/
   setup.md                    starting a new project
   tokens.css                  every token, its value and its purpose
   starter.css                 the component CSS, verbatim from production
+  overrides.css               four rules production does not have yet — ours
   typography.md               Outfit and Inter, the scale, the hero pattern
   components.md               markup for every component
-  logo-imagery.md             logo versions, clear space, photography rules
-  content.md                  tone of voice, bilingual rules, approved figures
+  logo-imagery.md             logo versions, clear space, minimum sizes, partner marks
+  lang.js                     the DE/EN swap for a static page
 assets/
   logo-hell.png               primary logo, light backgrounds
   logo.png                    reversed logo, navy only
@@ -36,16 +37,17 @@ No framework, no build step, no dependency, no network at runtime. Two styleshee
 
 ## Using it in a project
 
-Copy this folder into the repository you are working in, then:
+Copy this folder into the repository you are working in — keep its shape, the paths below assume it:
 
 ```html
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="starter.css">
+<link rel="stylesheet" href="skill-ui/assets/fonts/fonts.css">
+<link rel="stylesheet" href="skill-ui/references/tokens.css">
+<link rel="stylesheet" href="skill-ui/references/starter.css">
+<link rel="stylesheet" href="skill-ui/references/overrides.css">
 <link rel="stylesheet" href="your-own.css">
 ```
 
-Serve the four logo files in `assets/` at `/brand/`. Full instructions, including fonts without a bundler and the page skeleton, are in [`references/setup.md`](references/setup.md).
+Serve the four logo files in `assets/` at `/brand/`, or point at them relatively if you have no server root. Full instructions, including fonts without a bundler and the page skeleton, are in [`references/setup.md`](references/setup.md).
 
 ## Wiring it to a coding agent
 
@@ -98,7 +100,7 @@ This folder's own `AGENTS.md` does the same if you vendor it as a submodule.
 9. Every user-facing string exists in German and English
 10. Inline SVGs carry `width` and `height` — the CSS does not size icons
 11. Never remove a focus ring
-12. Only the approved community figures, never an invented one
+12. Never invent a figure, price or date — those come from your content source
 
 ## For whoever maintains this skill
 

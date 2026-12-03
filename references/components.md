@@ -14,7 +14,7 @@ Pill shape, 10×18px padding, 14px, weight 600. Four kinds, and the choice is ab
 
 | Class | Looks like | Use for |
 |---|---|---|
-| `.btn.navy` | Solid navy | The main action aimed at **companies** — "Book a call" |
+| `.btn.navy` | Solid navy | The main action aimed at **companies** — "Book a call". Everywhere except the header |
 | `.btn.pri` | Gradient | The main action aimed at the **community** — "Join the Community", ticket booking |
 | `.btn.ghost` | White, grey border | The secondary action standing next to one of the above |
 | `.btn` | White, grey border | Plain button; same as ghost |
@@ -76,6 +76,7 @@ Line icons on a 24px grid, 2px stroke, round caps, `currentColor`, `fill="none"`
 | Inside a notice | 18×18 |
 | Arrows in buttons and links | 14×14, stroke 2.5 |
 | Inside a `.feat` icon tile | 26×26 |
+| Inside an `.offer .row` icon tile | 22×22 (the tile itself is 44×44) |
 
 Icons sit on an ice-blue tile with a 10px radius (`.feat .ic`, `.offer .row > .ic`).
 
@@ -96,7 +97,7 @@ A card carries one idea. If you need a second heading inside one, it probably wa
 
 ```html
 <article class="feat">
-  <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">…</svg></div>
   <h3>Find talent &amp; experts</h3>
   <p>Meet AI developers and data scientists at our meetups.</p>
@@ -135,7 +136,7 @@ A card carries one idea. If you need a second heading inside one, it probably wa
 | Class | Does |
 |---|---|
 | `.wrap` | Centres content at max 1180px and adds the safe-area gutters |
-| `.narrow` | Caps the measure at 760px — use for prose |
+| `.narrow` | Caps the column at 760px. Note `.prose` inside it caps itself tighter, at 68ch |
 | `section.band` | A page section: 88px vertical padding, 64px below 640px, bottom hairline |
 | `section.band.soft` | The same on ice blue |
 | `.sec-h` | Section header row — eyebrow, headline, optional action on the right |
@@ -146,6 +147,8 @@ A card carries one idea. If you need a second heading inside one, it probably wa
 | `.between` | Adds `justify-content: space-between` |
 
 **Alternate `band` and `band.soft` down the page.** Two white sections in a row make the page feel flat; two ice-blue ones in a row make it feel grey.
+
+**The footer is a `band.soft`**, so the last content section above it has to be white. Lay the page out counting back from the footer, not forward from the hero.
 
 ```html
 <section class="band soft">
@@ -173,7 +176,7 @@ A card carries one idea. If you need a second heading inside one, it probably wa
     <nav class="nav">
       <a class="nl on" href="/events">Events</a>
       <a class="nl" href="/community">Community</a>
-      <span class="lang"><a class="on" href="?lang=de">DE</a><a href="?lang=en">EN</a></span>
+      <span class="lang"><a class="on" href="#" data-lang="de">DE</a><a href="#" data-lang="en">EN</a></span>
       <a class="btn sm ghost" href="/login">Log in</a>
       <a class="btn sm pri join" href="/events">Join Now</a>
     </nav>
@@ -183,7 +186,15 @@ A card carries one idea. If you need a second heading inside one, it probably wa
 
 `header.top` is sticky with a blurred white background. The logo height is fixed at 42px and steps down to 36px and 30px on smaller screens — do not override it, and do not use `height: 100%` (Safari squashes the logo in the flex row).
 
-**The header CTA is `.btn.sm.pri.join`, not `.btn.navy`.** `.sm` keeps it short and `.join` hides it below 900px, where the burger takes over. A full-size button here overflows a 375px screen sideways — the header is the one place the button rules bend.
+**The header CTA is always `.btn.sm.pri.join`, whoever the page is for.** The navy-for-companies / gradient-for-community split above governs the page body; in the header the constraint is space, and it wins. So a page aimed at companies has a gradient button in the header and a navy one in the hero, for the same action. That is correct, not a slip.
+
+`.sm` keeps it short and `.join` hides it below 900px, where the burger takes over — a full-size button here overflows a 375px screen sideways.
+
+**Because `.join` hides itself, repeat that link inside `details.mnav`.** Otherwise your only conversion button disappears on a phone.
+
+**Do not wrap a header button's label in a `<span>`.** Below 900px `starter.css` hides them — `.nav .btn.sm > span:not(.av) { display: none }`, which is there so an avatar button collapses to just the avatar. A bilingual label therefore goes directly on the `<a>` (`<a class="btn sm pri join" data-de="…" data-en="…">`), never in a child span. Wrap it and the button goes blank on every phone, silently.
+
+**`details.mnav` has no JavaScript, so it does not close** on an outside click or on Escape. That is the trade for zero script; if it matters on your page, add the handler yourself.
 
 **Below 900px the `.nl` links are hidden**, so the header needs `details.mnav` — a burger that opens the same links in a drop panel. It is CSS and `<details>`, no JavaScript. Without it your navigation simply disappears on a phone.
 
@@ -191,7 +202,7 @@ A card carries one idea. If you need a second heading inside one, it probably wa
 <nav class="nav">
   <a class="nl on" href="/events">Events</a>
   <a class="nl" href="/community">Community</a>
-  <span class="lang"><a class="on" href="?lang=de">DE</a><a href="?lang=en">EN</a></span>
+  <span class="lang"><a class="on" href="#" data-lang="de">DE</a><a href="#" data-lang="en">EN</a></span>
   <a class="btn navy" href="/contact">Book a call</a>
 
   <details class="mnav">
@@ -255,6 +266,21 @@ Use the light logo — the footer is ice blue, not navy. Set `border-bottom: 0` 
 ```
 
 Text on white at the left, photo bleeding off the right edge behind a white-to-transparent scrim. Below 900px the photo moves above the text and becomes a 300px band.
+
+**A hero without a photo needs one line of your own CSS.** `.hero .wrap` is a two-column grid sized for a photo (`minmax(0, 560px) 1fr`, `min-height: 560px`). Drop `.photo` and the second column stays — 620px of nothing at 1280px, under a forced 560px of height. Collapse it:
+
+```css
+/* in your stylesheet, not in starter.css */
+.hero.solo .wrap { grid-template-columns: minmax(0, 760px); min-height: 0; }
+```
+
+```html
+<section class="hero solo"> … </section>
+```
+
+`example.html` uses exactly this. It is an override rather than a class in `starter.css` because the stylesheet is a verbatim copy of production, and production has no photo-less hero yet.
+
+**`.offer .th` is a photo slot.** It is a 220px column holding `background-image`. With no photo it collapses to an empty column, so either give it one, or fill it with a two-token gradient as `example.html` does — that is a placeholder standing in for an image, not the brand gradient, so rule 5 does not apply to it. Never put `var(--grad)` there.
 
 **`.hero .photo` ships pointing at a photo that will not exist in your project.** Override that one `background-image` with your own, and read `logo-imagery.md` first — real event photos, no stock, nothing AI-generated posing as an event.
 
@@ -392,6 +418,15 @@ An empty state is never just "No results". Say what is missing and offer the act
 
 ---
 
+## Images
+
+Two rules, wherever an image appears:
+
+- **Write a real `alt`.** If the image carries meaning, describe it; if it is decoration, it belongs in CSS as a `background-image`, not in an `<img>`.
+- **`.gallery` figures get a navy-to-transparent scrim** behind the caption, so white text stays readable over any photo. That is in the stylesheet — do not add your own.
+
+The skill ships no images except the four brand files in `assets/`. Where a component has an image slot and you have no image, see `.hero.solo` for the hero and the `.offer .th` note below for rows.
+
 ## Gallery and prose
 
 `.gallery` is a mixed-size photo grid; the first figure spans two rows. Captions sit on a navy-to-transparent scrim so white text stays readable.
@@ -405,6 +440,19 @@ An empty state is never just "No results". Say what is missing and offer the act
 
 Long-form text goes in `.prose` inside `.narrow`.
 
+**`.prose` is `white-space: pre-line`, and that will bite you.** In the live app the text comes out of a database field, where the author's own line breaks have to survive — so the stylesheet preserves them. In hand-written HTML it means every source newline *and every indent* renders as a visible break: format your paragraphs normally and the page comes out ragged.
+
+Two ways out, and the first is better:
+
+```html
+<!-- prose that is markup, not a text field -->
+<div class="narrow prose html"> … </div>
+```
+
+`.prose.html` is in `references/overrides.css` and simply restores `white-space: normal`. The alternative — keeping each paragraph on one unbroken source line — works, but it makes the file unreadable and every later edit produces a useless diff.
+
+Leave `.prose` alone, without `.html`, when the text really does come from a textarea.
+
 ---
 
 ## Measurements
@@ -413,7 +461,7 @@ The classes already implement these. They are here so you can tell whether somet
 
 | | |
 |---|---|
-| Content width | 1180px (`.wrap`), 760px for prose (`.narrow`) |
+| Content width | 1180px (`.wrap`), 760px (`.narrow`), 68ch = 644px (`.prose`) |
 | Section spacing | 88px, 64px below 640px |
 | Card radius | 12–14px |
 | Large panel radius | 24px |

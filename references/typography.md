@@ -61,7 +61,9 @@ An eyebrow is the small uppercase label above a section headline. It is `--blue`
 
 ## Long-form text
 
-Prose pages — legal text, guides, event descriptions — go inside `.prose` within `.narrow`, which caps the measure at 760px. Body copy elsewhere should stay near 46–58 characters per line; `.hero .lede` does this with `max-width: 46ch`.
+Prose pages — legal text, guides, event descriptions — go inside `.prose` within `.narrow`. **The measure that wins is `.prose`'s own `max-width: 68ch`** — 644px at Inter 15px, measured, not `.narrow`'s 760px, because `.prose` is defined later at the same specificity. `.narrow` still caps anything else in the column.
+
+`.prose` also sets `white-space: pre-line`, which turns every newline in hand-written HTML into a visible break. Add `.html` (from `overrides.css`) when your prose is markup rather than a database field — `components.md` explains why. Body copy elsewhere should stay near 46–58 characters per line; `.hero .lede` does this with `max-width: 46ch`.
 
 ## Print
 

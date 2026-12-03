@@ -8,9 +8,11 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="references/tokens.css">
 <link rel="stylesheet" href="references/starter.css">
+<link rel="stylesheet" href="references/overrides.css">
 <style>
   /* Page-local only: the strip at the top and the swatches below.
      Nothing here is part of the design system. */
+
   .demo-note { background: var(--soft); border-bottom: 1px solid var(--line); padding: 12px 0; }
   .demo-note p { color: var(--fg2); font-size: 13px; }
   .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
@@ -54,10 +56,10 @@
 <main>
 
 <!-- ============ HERO ============ -->
-<!-- .hero .photo is left off on purpose: it hardcodes an image this skill
-     does not ship. Add your own background-image, or omit .photo as here
-     and let the text run in the left column. See references/components.md. -->
-<section class="hero">
+<!-- No .photo here: it hardcodes an image this skill does not ship. A hero
+     without a photo needs the .solo override in the <style> block above,
+     or it renders with an empty second column. See components.md. -->
+<section class="hero solo">
   <div class="wrap">
     <div class="txt">
       <h1>Munich's AI community. <em class="grad">For your company.</em></h1>
@@ -90,11 +92,12 @@
         <p class="tiny mute">Tiny 12px muted.</p>
       </div>
 
+      <p class="small mute">Placeholder values. This skill says how a key figure looks, never what goes in it.</p>
       <div class="kpis">
-        <div class="kpi"><span>Members</span><b class="num grad">5,500+</b><small>as of 19 Oct 2026</small></div>
-        <div class="kpi"><span>Contributing Companies</span><b class="num grad">40+</b></div>
-        <div class="kpi"><span>Events</span><b class="num grad">70+</b></div>
-        <div class="kpi"><span>Expert talks</span><b class="num grad">100+</b></div>
+        <div class="kpi"><span>Label</span><b class="num grad">1,234</b><small>optional sub-caption</small></div>
+        <div class="kpi"><span>Label</span><b class="num grad">56</b></div>
+        <div class="kpi"><span>Label</span><b class="num grad">78</b></div>
+        <div class="kpi"><span>Label</span><b class="num grad">90</b></div>
       </div>
     </div>
   </div>
@@ -400,7 +403,7 @@
       <figure style="background:linear-gradient(160deg,var(--navy),var(--fg2))"><figcaption>Munich</figcaption></figure>
     </div>
 
-    <div class="narrow prose" style="margin-top:40px">
+    <div class="narrow prose html" style="margin-top:40px">
       <h3>Prose</h3>
       <p>Long-form text goes inside <code>.prose</code> within <code>.narrow</code>, which caps the measure at 760px so lines stay readable.</p>
       <p>Links look <a href="#">like this</a>. Lists, quotes and headings inside prose pick up the same type scale as the rest of the page.</p>
